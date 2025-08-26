@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kajal Singh | Portfolio</title>
+    <meta name="description" content="Portfolio of Kajal Singh – Business Analyst / Data Enthusiast" />
+    <meta name="author" content="Kajal Singh" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b1020;
+            /* background */
+            --card: #101731;
+            /* card bg */
+            --muted: #9aa4c4;
+            /* subtle text */
+            --text: #e9ecf8;
+            /* main text */
+            --brand: #7c5cff;
+            /* primary */
+            --brand-2: #00d4ff;
+            /* accent */
+            --ring: rgba(124, 92, 255, .35);
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+            --radius: 18px;
+            --gap: clamp(16px, 2vw, 28px);
+            --max: 1200px;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f6f7fb;
+                --card: #ffffff;
+                --muted: #5a6380;
+                --text: #0f1324;
+                --shadow: 0 10px 30px rgba(20, 25, 50, .08);
+                --ring: rgba(124, 92, 255, .2);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--text);
+            background: radial-gradient(1200px 800px at 90% -10%, rgba(124, 92, 255, .15), transparent 60%),
+                radial-gradient(1000px 800px at -10% -20%, rgba(0, 212, 255, .18), transparent 60%),
+                var(--bg);
+            line-height: 1.65;
+            letter-spacing: .2px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: var(--max);
+            padding: 0 20px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: clamp(56px, 10vw, 110px) 0;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background: color-mix(in oklab, var(--bg) 80%, transparent);
+            border-bottom: 1px solid color-mix(in oklab, var(--card) 70%, transparent);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .15);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .logo span {
+            font-size: 18px;
+        }
+
+        /* Desktop nav */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        /* Mobile menu (checkbox hack, no JS) */
+        #menu-toggle {
+            display: none;
+        }
+
+        .menu-btn {
+            display: none;
+            cursor: pointer;
+            border: 1px solid color-mix(in oklab, var(--muted) 30%, transparent);
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+
+        .menu-btn:focus {
+            outline: 2px solid var(--brand);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 860px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 20px;
+                right: 20px;
+                flex-direction: column;
+                padding: 18px;
+                background: var(--card);
+                border: 1px solid rgba(255, 255, 255, .06);
+                border-radius: 16px;
+                box-shadow: var(--shadow);
+            }
+
+            #menu-toggle:checked+label+nav ul {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: var(--gap);
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 56px);
+            line-height: 1.1;
+            margin: 0 0 14px;
+        }
+
+        .hero p.lead {
+            font-size: clamp(16px, 2.2vw, 20px);
+            color: var(--muted);
+            margin: 10px 0 28px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 14px;
+            background: color-mix(in oklab, var(--brand) 18%, transparent);
+            border: 1px solid color-mix(in oklab, var(--brand) 40%, transparent);
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            --_bg: var(--brand);
+            --_txt: #fff;
+            text-decoration: none;
+            color: var(--_txt);
+            background: var(--_bg);
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px var(--ring);
+            border: 1px solid color-mix(in oklab, var(--_bg) 70%, #0000);
+        }
+
+        .btn.ghost {
+            --_bg: transparent;
+            --_txt: var(--text);
+            border: 1px solid rgba(255, 255, 255, .15);
+            box-shadow: none;
+        }
+
+        .btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        .hero-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: clamp(18px, 3vw, 28px);
+            border: 1px solid rgba(255, 255, 255, .06);
+            box-shadow: var(--shadow);
+        }
+
+        .avatar {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            display: grid;
+            place-items: center;
+            font-size: 40px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 14px;
+        }
+
+        .quick {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .q {
+            background: color-mix(in oklab, var(--card) 60%, transparent);
+            border: 1px solid rgba(255, 255, 255, .08);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .q .k {
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .social {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            display: inline-block;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Section head */
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: clamp(22px, 3.2vw, 34px);
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        /* Cards grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--gap);
+        }
+
+        /* About */
+        .about {
+            background: color-mix(in oklab, var(--card) 30%, transparent);
+            border-radius: var(--radius);
+            padding: clamp(18px, 3vw, 28px);
+            border: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        /* Skills */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 14px;
+            background: color-mix(in oklab, var(--brand) 14%, transparent);
+            border: 1px solid color-mix(in oklab, var(--brand) 35%, transparent);
+        }
+
+        /* Projects */
+        .card {
+            grid-column: span 4;
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+        }
+
+        .thumb {
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 40%, transparent), color-mix(in oklab, var(--brand-2) 45%, transparent));
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            letter-spacing: 2px;
+            opacity: .95;
+        }
+
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06);
+            color: var(--muted);
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        @media (max-width: 1024px) {
+            .card {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .card {
+                grid-column: span 12;
+            }
+        }
+
+        /* Experience */
+        .timeline {
+            position: relative;
+            padding-left: 26px;
+        }
+
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: color-mix(in oklab, var(--brand) 40%, transparent);
+            border-radius: 2px;
+        }
+
+        .item {
+            margin-bottom: 18px;
+            padding: 14px;
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .item:before {
+            content: "";
+            position: absolute;
+            left: -19px;
+            top: 18px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--brand);
+            box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 18%, transparent);
+        }
+
+        /* Contact */
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: color-mix(in oklab, var(--card) 65%, transparent);
+            color: var(--text);
+            font: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid var(--brand);
+            box-shadow: 0 0 0 6px var(--ring);
+            border-color: color-mix(in oklab, var(--brand) 60%, transparent);
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            padding: 24px 0 60px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* Utilities */
+        .muted {
+            color: var(--muted);
+        }
+
+        .spacer {
+            height: 14px;
+        }
+
+        .cols-12 {
+            grid-column: span 12;
+        }
+
+        .cols-6 {
+            grid-column: span 6;
+        }
+
+        .cols-8 {
+            grid-column: span 8;
+        }
+
+        .cols-4 {
+            grid-column: span 4;
+        }
+
+        @media (max-width:860px) {
+
+            .cols-6,
+            .cols-8,
+            .cols-4 {
+                grid-column: span 12;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="container nav">
+            <a class="brand" href="#home" aria-label="Go to home">
+                <div class="logo"><span>KS</span></div>
+                KM Kajal Singh
+            </a>
+            <input type="checkbox" id="menu-toggle" aria-label="Open menu" />
+            <label class="menu-btn" for="menu-toggle">☰ Menu</label>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <main id="home" class="container">
+        <section class="hero">
+            <div>
+                <span class="pill">👋 Hello | Available for work</span>
+                <h1>Business Analyst & Data Enthusiast crafting clean dashboards and smarter decisions.</h1>
+                <p class="lead">I turn messy business questions into crisp insights using <strong>Excel</strong>,
+                    <strong>SQL</strong>,<strong>AI</strong> & <strong>Power BI</strong>. Passionate about automation,
+                    clear storytelling,
+                    and measurable impact.
+                </p>
+                <div class="cta">
+                    <a class="btn" href="PIZZA SALES ANALYSIS/BI/PAGE 1.pbix">View Projects</a>
+                    <a class="btn ghost" href="kajalgautam9795@gmail.com">Contact Me</a>
+                    <a class="btn ghost" href="kajal's resume.pdf" download>Download CV</a>
+                </div>
+                <div class="social" aria-label="Social links">
+                    <a href="https://github.com/" aria-label="GitHub" class="icon" target="_blank"
+                        rel="noreferrer noopener">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%" aria-hidden="true">
+                            <path
+                                d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58l-.02-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.78-1.34-1.78-1.09-.75.08-.74.08-.74 1.2.09 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.31-5.48-1.34-5.48-5.97 0-1.32.47-2.39 1.23-3.24-.12-.31-.53-1.57.12-3.27 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.41 3-.41s2.04.14 3 .41c2.29-1.55 3.3-1.23 3.3-1.23.65 1.7.24 2.96.12 3.27.76.85 1.23 1.92 1.23 3.24 0 4.64-2.81 5.65-5.49 5.96.43.37.81 1.09.81 2.19l-.01 3.25c0 .32.21.7.83.58A12 12 0 0 0 12 .5Z" />
+                        </svg>
+                    </a>
+                    <a href="www.linkedin.com/in/kajal-singh-208426221/" aria-label="LinkedIn" class="icon"
+                        target="_blank" rel="noreferrer noopener">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%" aria-hidden="true">
+                            <path
+                                d="M20.447 20.452H17.21v-5.569c0-1.328-.024-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.943v5.663H9.085V9h3.112v1.561h.044c.433-.82 1.492-1.685 3.07-1.685 3.28 0 3.885 2.16 3.885 4.97v6.606zM5.337 7.433a1.81 1.81 0 1 1 0-3.62 1.81 1.81 0 0 1 0 3.62zM6.99 20.452H3.68V9H6.99v11.452z" />
+                        </svg>
+                    </a>
+                    <a href="kajalgautam9795@gmail.com" aria-label="Email" class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%" aria-hidden="true">
+                            <path
+                                d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <aside class="hero-card">
+                <div class="avatar" aria-hidden="true">KS</div>
+                <h3 style="margin:0 0 6px;">KM Kajal Singh</h3>
+                <p class="muted" style="margin:0 0 14px;">Business Analyst • Excel| AI | SQL | Power BI | Python </p>
+                <div class="quick">
+                    <div class="q">
+                        <div class="k">2+</div>
+                        <div class="muted">Years</div>
+                    </div>
+                    <div class="q">
+                        <div class="k">2</div>
+                        <div class="muted">Projects</div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+        <div class="container">
+            <div class="section-head">
+                <h2>About</h2>
+                <p>Who I am & how I work</p>
+            </div>
+            <div class="grid">
+                <div class="about cols-8">
+                    <p>Hi! I'm <strong>Kajal</strong>, I am a detail-oriented professional with a strong background in
+                        Business Analysis, Taxation. My expertise spans across Excel, AI, SQL, Power BI,
+                        and Python, enabling me to transform complex datasets into actionable insights that support
+                        informed decision-making.</p>
+                    <p>I have hands-on experience in building interactive dashboards, automating reports, and optimizing
+                        business processes to improve efficiency and performance. In addition, my prior role as a Tax
+                        Executive gave me in-depth exposure to compliance, financial reporting, and regulatory
+                        processes, which has enhanced my ability to approach problems with both an analytical and
+                        financial perspective</p>
+                    <p>With this unique combination of business analysis skills and tax domain knowledge, I aim to
+                        bridge the gap between data and decision-making, ensuring that organizations not only streamline
+                        operations but also remain financially compliant. I thrive in collaborative environments and
+                        enjoy working with cross-functional teams to deliver solutions that align with both business
+                        goals and regulatory standards.</p>
+                </div>
+                <div class="about cols-4">
+                    <p><strong>Highlights</strong></p>
+                    <ul>
+                        <li>Reduced reporting time by 40% with automated Excel models.</li>
+                        <li>Designed 4 interactive dashboards in Power BI & Google Data Studio for sales, finance, and
+                            operations insights.</li>
+                        <li>Bridged the gap between finance domain expertise and business analysis skills, delivering
+                            both compliance and strategic insights.</li>
+                        <li>Processed and reviewed GST, TDS, and corporate taxation reports as a Tax Executive,
+                            ensuring 100% compliance.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-head">
+                <h2>Skills</h2>
+                <p>Tools & strengths I bring</p>
+            </div>
+            <div class="chips">
+                <span class="chip">Excel (Power Query, Pivot)</span>
+                <span class="chip">SQL (Joins, CTEs)</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">DAX</span>
+                <span class="chip">ETL & Data Cleaning</span>
+                <span class="chip">Storytelling</span>
+                <span class="chip">MS Office</span>
+                <span class="chip">A/B Testing Basics</span>
+                <span class="chip">Python</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-head">
+                <h2>Projects</h2>
+                <p>Selected work that I have created</p>
+            </div>
+            <div class="grid">
+                <!-- Card 1 -->
+                <article class="card">
+                    <div class="thumb">SALES DASHBOARD</div>
+                    <div class="card-body">
+                        <h3 style="margin:0">Domino's Pizza Sales Performance</h3>
+                        <p class="muted">Power BI dashboard tracking revenue, Average order value,Total pizza sold, and
+                            Totalorder Revealed a steady monthly growth trend, enabling data-driven marketing & staffing
+                            decisions.</p>
+                        <div class="tags">
+                            <span class="tag">Power BI</span>
+                            <span class="tag">DAX</span>
+                            <span class="tag">SQL</span>
+                        </div>
+
+                    </div>
+                </article>
+                <!-- Card 2 -->
+                <article class="card">
+                    <div class="thumb">FINANCE MODEL</div>
+                    <div class="card-body">
+                        <h3 style="margin:0">Cash Flow Forecasting</h3>
+                        <p class="muted">Excel model with scenarios & sensitivity to optimize working capital and reduce
+                            stockouts.</p>
+                        <div class="tags">
+                            <span class="tag">Excel</span>
+                            <span class="tag">Pivot</span>
+                            <span class="tag">Power Query</span>
+                        </div>
+
+                    </div>
+                </article>
+                <!-- Card 3 -->
+                <article class="card">
+                    <div class="thumb">MARKETING</div>
+                    <div class="card-body">
+                        <h3 style="margin:0">Campaign Attribution</h3>
+                        <p class="muted">SQL-based attribution with UTM hygiene, blended ROAS, and anomaly alerts.</p>
+                        <div class="tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Data Cleaning</span>
+                            <span class="tag">Reporting</span>
+                        </div>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-head">
+                <h2>Experience</h2>
+                <p>Where I learned by doing</p>
+            </div>
+            <div class="grid">
+                <div class="cols-12 timeline">
+                    <div class="item">
+                        <strong>Tax Executive & Accountant</strong> · Taxing Solutions · Feb 2025–Present
+                        <p class="muted">Assisted in GST return filing (GSTR-1, 3B) and ITR preparation for individuals
+                            & businesses.</p>
+                            <p class="muted"> Maintained tax documentation and handled compliance notices.</p>
+                            <p class="muted">Coordinated with clients for data collection & resolving queries accuracy by 18%.</p>
+                    </div>
+                    <div class="item">
+                        <strong>Accountant</strong> · Vinay Techedu Pvt. Ltd. · Jul2023–Jan2025
+                        <p class="muted">Managed daily accounting (sales, purchases, receipts, payments).</p>
+                        <p class="muted">Filed GST returns (GSTR-1, 3B) with ITC reconciliation..</p>
+                        <p class="muted">Assisted in preparing Trial Balance, P&L, and Balance Sheet.</p>
+                    </div>
+                    <div class="item">
+                        <strong>Intern – Web Developer</strong> · AkesTech InfoTech · Jul2020–Jan2021
+                        <p class="muted">Built and maintained responsive websites using HTML, CSS, and JavaScript.</p>
+                        <p class="muted">Assisted in debugging, testing, and deploying web applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-head">
+                <h2>Contact</h2>
+                <p>Let’s build something useful</p>
+            </div>
+            <div class="grid">
+                <div class="cols-6">
+                    <div class="about">
+                        <p>Prefer email? Reach me at <a href="kajalgautam9795@gmail.com">kajalgautam9795@gmail.com</a>. I usually
+                            reply within 24 hours.</p>
+                        <p class="muted">Tip: Replace the form action with your Formspree / Getform endpoint to receive
+                            messages directly.</p>
+                    </div>
+                </div>
+                <div class="cols-6">
+                    <form class="about" action="#" method="post">
+                        <input name="name" type="text" placeholder="Your name" required>
+                        <input name="email" type="email" placeholder="Your email" required>
+                        <textarea name="message" placeholder="Your message" required></textarea>
+                        <button class="btn" type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            © <span id="year"></span> Kajal Singh • Built with pure HTML , CSS & JS
+        </div>
+    </footer>
+    <script>
+        // 1. Auto-update year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // 2. Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute("href")).scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+
+        // 3. Form validation (basic)
+        const form = document.querySelector("form");
+        form.addEventListener("submit", function (e) {
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const message = form.message.value.trim();
+
+            if (!name || !email || !message) {
+                e.preventDefault();
+                alert("⚠️ Please fill out all fields before submitting.");
+            }
+        });
+
+        // 4. Scroll-to-top button
+        const scrollBtn = document.createElement("button");
+        scrollBtn.textContent = "⬆ Top";
+        scrollBtn.style.position = "fixed";
+        scrollBtn.style.bottom = "20px";
+        scrollBtn.style.right = "20px";
+        scrollBtn.style.padding = "10px 14px";
+        scrollBtn.style.borderRadius = "10px";
+        scrollBtn.style.border = "none";
+        scrollBtn.style.background = "var(--brand)";
+        scrollBtn.style.color = "#fff";
+        scrollBtn.style.cursor = "pointer";
+        scrollBtn.style.display = "none";
+        scrollBtn.style.boxShadow = "var(--shadow)";
+        document.body.appendChild(scrollBtn);
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 200) {
+                scrollBtn.style.display = "block";
+            } else {
+                scrollBtn.style.display = "none";
+            }
+        });
+
+        scrollBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // 5. Typing effect in Hero section
+        const textEl = document.querySelector(".hero h1");
+        const text = textEl.textContent;
+        textEl.textContent = "";
+        let i = 0;
+
+        function typeEffect() {
+            if (i < text.length) {
+                textEl.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeEffect, 50); // speed
+            }
+        }
+        typeEffect();
+    </script>
+
+    <!-- Optional: set current year without JS by using server-side or manual update. If JS allowed, add a tiny script to auto-update. -->
+</body>
+
+</html>
